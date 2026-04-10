@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{main-layout}">
+<head>
+  <title>Chi Tiết Sách</title>
+</head>
+<body>
+<div layout:fragment="content">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a th:href="@{/books/list}" href="/books/list">Danh sách</a></li>
+          <li class="breadcrumb-item active">Chi tiết</li>
+        </ol>
+      </nav>
+
+      <div class="card shadow">
+        <div class="card-header bg-dark text-white text-center">
+          <h4 class="mb-0">Thông Tin Tác Phẩm</h4>
+        </div>
+        <div class="card-body" th:if="${book != null}">
+          <div class="row">
+            <div class="col-sm-4 text-muted">Mã định danh:</div>
+            <div class="col-sm-8 font-weight-bold" th:text="${book.id}"></div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-sm-4 text-muted">Tên sách:</div>
+            <div class="col-sm-8" th:text="${book.title}"></div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-sm-4 text-muted">Tác giả:</div>
+            <div class="col-sm-8" th:text="${book.author}"></div>
+          </div>
+          <hr>
+          <div class="row">
+            <div class="col-sm-4 text-muted">Giá niêm yết:</div>
+            <div class="col-sm-8 text-success font-weight-bold" th:text="${book.price} + ' USD'"></div>
+          </div>
+        </div>
+        <div class="card-body text-center" th:unless="${book != null}">
+          <div class="alert alert-danger">Rất tiếc, không tìm thấy dữ liệu sách!</div>
+        </div>
+        <div class="card-footer text-right">
+          <a th:href="@{/books/list}" href="/books/list" class="btn btn-secondary">Quay lại</a>
+          <button class="btn btn-warning shadow-sm">Chỉnh sửa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
